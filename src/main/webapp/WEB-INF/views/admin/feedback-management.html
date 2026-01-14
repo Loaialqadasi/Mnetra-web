@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Management - Mentra</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="mentra-app">
+<div class="mentra-bg"></div>
+<div class="mentra-page">
+    <header class="mentra-topbar">
+        <div class="mentra-brand">
+            <div class="mentra-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21s-7-4.35-9.5-8.7C.8 9.1 2.1 6.2 5 5.3c1.9-.6 3.9.1 5 1.6 1.1-1.5 3.1-2.2 5-1.6 2.9.9 4.2 3.8 2.5 7-2.5 4.35-9.5 8.7-9.5 8.7Z" fill="rgba(64,0,0,0.9)"/>
+                </svg>
+            </div>
+            <div class="mentra-brand-name">Mentra</div>
+        </div>
+        <nav class="mentra-nav" aria-label="Primary">
+            <a class="mentra-pill" th:href="@{/dashboard}">Admin</a>
+            <a class="mentra-pill" th:href="@{/feedback/admin}">Feedback</a>
+            <a class="mentra-pill" th:href="@{/learning}">Resources</a>
+            <a class="mentra-pill" th:href="@{/profile}">Profile</a>
+        </nav>
+    </header>
+
+    <main class="mentra-main">
+        <section class="mentra-detail" style="width:min(1100px,100%);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <h1 class="title" style="margin:0;">Feedback Management</h1>
+                <a class="mentra-secondary-btn" th:href="@{/dashboard}">Back</a>
+            </div>
+
+            <div th:if="${message}" class="auth-alert" role="status" style="margin-top:12px;">
+                <span th:text="${message}"></span>
+            </div>
+            <div th:if="${error}" class="auth-alert" role="alert" style="margin-top:12px; border-color: rgba(255,120,120,0.6);">
+                <span th:text="${error}"></span>
+            </div>
+
+            <h2 class="title" style="font-size:20px; margin:18px 0 10px;">Pending</h2>
+            <div class="mentra-learning-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));" th:if="${pendingFeedback != null and !#lists.isEmpty(pendingFeedback)}">
+                <article class="mentra-learning-card" th:each="fb : ${pendingFeedback}">
+                    <div class="mentra-learning-card-top">
+                        <div class="mentra-learning-tag" th:text="${fb.feedbackType}">GENERAL</div>
+                        <div class="mentra-learning-meta">
+                            <span th:text="${fb.createdAt != null} ? ${#temporals.format(fb.createdAt, 'yyyy-MM-dd HH:mm')} : ''"></span>
+                        </div>
+                    </div>
+                    <h3 class="mentra-learning-title" th:text="${fb.subject != null and !#strings.isEmpty(fb.subject)} ? ${fb.subject} : 'Feedback #'+${fb.feedbackId}">Subject</h3>
+                    <p class="mentra-learning-desc" th:text="${fb.message}">Message</p>
+                    <p class="mentra-learning-desc" style="margin-top:8px;">
+                        <span th:if="${fb.rating != null}">Rating: <span th:text="${fb.rating}"></span>/5</span>
+                        <span th:if="${fb.rating == null}">Rating: —</span>
+                        <span style="margin-left:10px;">Priority: <span th:text="${fb.priority}"></span></span>
+                        <span style="margin-left:10px;">Status: <span th:text="${fb.status}"></span></span>
+                    </p>
+
+                    <form th:action="@{/feedback/admin/respond/{id}(id=${fb.feedbackId})}" method="post" style="margin-top:12px;">
+                        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <label class="auth-label" th:for="'resp-'+${fb.feedbackId}">Response</label>
+                        <input class="mentra-learning-input" th:id="'resp-'+${fb.feedbackId}" name="response" type="text" placeholder="Write a short response" />
+                        <div class="detail-actions" style="margin-top:10px;">
+                            <button class="mentra-primary-btn" type="submit">Send Response</button>
+                        </div>
+                    </form>
+
+                    <form th:action="@{/feedback/admin/status/{id}(id=${fb.feedbackId})}" method="post" style="margin-top:10px;">
+                        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <label class="auth-label" th:for="'status-'+${fb.feedbackId}">Update Status</label>
+                        <select class="mentra-learning-input" th:id="'status-'+${fb.feedbackId}" name="status">
+                            <option value="PENDING" th:selected="${fb.status.name() == 'PENDING'}">PENDING</option>
+                            <option value="REVIEWED" th:selected="${fb.status.name() == 'REVIEWED'}">REVIEWED</option>
+                            <option value="RESOLVED" th:selected="${fb.status.name() == 'RESOLVED'}">RESOLVED</option>
+                            <option value="CLOSED" th:selected="${fb.status.name() == 'CLOSED'}">CLOSED</option>
+                        </select>
+                        <div class="detail-actions" style="margin-top:10px;">
+                            <button class="mentra-secondary-btn" type="submit">Update</button>
+                        </div>
+                    </form>
+                </article>
+            </div>
+            <div class="auth-alert" role="status" style="margin-top:10px;" th:if="${pendingFeedback == null or #lists.isEmpty(pendingFeedback)}">
+                <span>No pending feedback.</span>
+            </div>
+
+            <h2 class="title" style="font-size:20px; margin:22px 0 10px;">All Feedback</h2>
+            <div class="mentra-learning-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));" th:if="${allFeedback != null and !#lists.isEmpty(allFeedback)}">
+                <article class="mentra-learning-card" th:each="fb : ${allFeedback}">
+                    <div class="mentra-learning-card-top">
+                        <div class="mentra-learning-tag" th:text="${fb.feedbackType}">GENERAL</div>
+                        <div class="mentra-learning-meta">
+                            <span th:text="${fb.createdAt != null} ? ${#temporals.format(fb.createdAt, 'yyyy-MM-dd')} : ''"></span>
+                        </div>
+                    </div>
+                    <h3 class="mentra-learning-title" th:text="${fb.subject != null and !#strings.isEmpty(fb.subject)} ? ${fb.subject} : 'Feedback #'+${fb.feedbackId}">Subject</h3>
+                    <p class="mentra-learning-desc" th:text="${fb.message}">Message</p>
+                    <p class="mentra-learning-desc" style="margin-top:8px;">Status: <span th:text="${fb.status}"></span></p>
+                </article>
+            </div>
+            <div class="auth-alert" role="status" style="margin-top:10px;" th:if="${allFeedback == null or #lists.isEmpty(allFeedback)}">
+                <span>No feedback found.</span>
+            </div>
+
+            <h2 class="title" style="font-size:20px; margin:22px 0 10px;">Stats</h2>
+            <div class="mentra-learning-card" th:if="${feedbackStats != null and !#lists.isEmpty(feedbackStats)}">
+                <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:10px;">
+                    <div class="mentra-learning-card" style="padding:12px;" th:each="row : ${feedbackStats}">
+                        <div class="mentra-learning-meta">Type</div>
+                        <div class="mentra-learning-title" style="font-size:16px;" th:text="${row[0]}">GENERAL</div>
+                        <div class="mentra-learning-meta" style="margin-top:8px;">Status</div>
+                        <div class="mentra-learning-desc" th:text="${row[1]}">PENDING</div>
+                        <div class="mentra-learning-meta" style="margin-top:8px;">Count</div>
+                        <div class="mentra-learning-desc" th:text="${row[2]}">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-alert" role="status" style="margin-top:10px;" th:if="${feedbackStats == null or #lists.isEmpty(feedbackStats)}">
+                <span>No statistics available.</span>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

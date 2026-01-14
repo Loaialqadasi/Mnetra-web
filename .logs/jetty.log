@@ -1,0 +1,1918 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Jan 14, 2026 9:48:02 PM org.hibernate.Version logVersion
+INFO: HHH000412: Hibernate ORM core version 5.6.15.Final
+Jan 14, 2026 9:48:02 PM org.hibernate.annotations.common.reflection.java.JavaReflectionManager <clinit>
+INFO: HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+Jan 14, 2026 9:48:03 PM org.hibernate.dialect.Dialect <init>
+INFO: HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+Jan 14, 2026 9:48:04 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 6.2.5.Final
+Jan 14, 2026 9:48:07 PM org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator initiateService
+INFO: HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+Hibernate: 
+    select
+        user0_.user_id as user_id1_18_,
+        user0_.created_at as created_2_18_,
+        user0_.date_of_birth as date_of_3_18_,
+        user0_.email as email4_18_,
+        user0_.first_name as first_na5_18_,
+        user0_.gender as gender6_18_,
+        user0_.is_active as is_activ7_18_,
+        user0_.last_name as last_nam8_18_,
+        user0_.password as password9_18_,
+        user0_.phone_number as phone_n10_18_,
+        user0_.role as role11_18_,
+        user0_.updated_at as updated12_18_,
+        user0_.username as usernam13_18_ 
+    from
+        users user0_ 
+    where
+        user0_.username=? 
+        and user0_.is_active=1
+Hibernate: 
+    select
+        userprefer0_.preference_id as preferen1_14_1_,
+        userprefer0_.created_at as created_2_14_1_,
+        userprefer0_.font_size as font_siz3_14_1_,
+        userprefer0_.high_contrast_mode as high_con4_14_1_,
+        userprefer0_.language as language5_14_1_,
+        userprefer0_.notifications_enabled as notifica6_14_1_,
+        userprefer0_.text_to_speech_enabled as text_to_7_14_1_,
+        userprefer0_.theme as theme8_14_1_,
+        userprefer0_.updated_at as updated_9_14_1_,
+        userprefer0_.user_id as user_id10_14_1_,
+        user1_.user_id as user_id1_18_0_,
+        user1_.created_at as created_2_18_0_,
+        user1_.date_of_birth as date_of_3_18_0_,
+        user1_.email as email4_18_0_,
+        user1_.first_name as first_na5_18_0_,
+        user1_.gender as gender6_18_0_,
+        user1_.is_active as is_activ7_18_0_,
+        user1_.last_name as last_nam8_18_0_,
+        user1_.password as password9_18_0_,
+        user1_.phone_number as phone_n10_18_0_,
+        user1_.role as role11_18_0_,
+        user1_.updated_at as updated12_18_0_,
+        user1_.username as usernam13_18_0_ 
+    from
+        user_preferences userprefer0_ 
+    inner join
+        users user1_ 
+            on userprefer0_.user_id=user1_.user_id 
+    where
+        userprefer0_.user_id=?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        count(user0_.user_id) as col_0_0_ 
+    from
+        users user0_ 
+    where
+        user0_.username=?
+Hibernate: 
+    select
+        count(user0_.user_id) as col_0_0_ 
+    from
+        users user0_ 
+    where
+        user0_.email=?
+Hibernate: 
+    select
+        count(user0_.user_id) as col_0_0_ 
+    from
+        users user0_ 
+    where
+        user0_.username=?
+Hibernate: 
+    select
+        count(user0_.user_id) as col_0_0_ 
+    from
+        users user0_ 
+    where
+        user0_.email=?
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, date_of_birth, email, first_name, gender, is_active, last_name, password, phone_number, role, updated_at, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        user_preferences
+        (created_at, font_size, high_contrast_mode, language, notifications_enabled, text_to_speech_enabled, theme, updated_at, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        user0_.user_id as user_id1_18_,
+        user0_.created_at as created_2_18_,
+        user0_.date_of_birth as date_of_3_18_,
+        user0_.email as email4_18_,
+        user0_.first_name as first_na5_18_,
+        user0_.gender as gender6_18_,
+        user0_.is_active as is_activ7_18_,
+        user0_.last_name as last_nam8_18_,
+        user0_.password as password9_18_,
+        user0_.phone_number as phone_n10_18_,
+        user0_.role as role11_18_,
+        user0_.updated_at as updated12_18_,
+        user0_.username as usernam13_18_ 
+    from
+        users user0_ 
+    where
+        user0_.username=? 
+        and user0_.is_active=1
+Hibernate: 
+    select
+        userprefer0_.preference_id as preferen1_14_1_,
+        userprefer0_.created_at as created_2_14_1_,
+        userprefer0_.font_size as font_siz3_14_1_,
+        userprefer0_.high_contrast_mode as high_con4_14_1_,
+        userprefer0_.language as language5_14_1_,
+        userprefer0_.notifications_enabled as notifica6_14_1_,
+        userprefer0_.text_to_speech_enabled as text_to_7_14_1_,
+        userprefer0_.theme as theme8_14_1_,
+        userprefer0_.updated_at as updated_9_14_1_,
+        userprefer0_.user_id as user_id10_14_1_,
+        user1_.user_id as user_id1_18_0_,
+        user1_.created_at as created_2_18_0_,
+        user1_.date_of_birth as date_of_3_18_0_,
+        user1_.email as email4_18_0_,
+        user1_.first_name as first_na5_18_0_,
+        user1_.gender as gender6_18_0_,
+        user1_.is_active as is_activ7_18_0_,
+        user1_.last_name as last_nam8_18_0_,
+        user1_.password as password9_18_0_,
+        user1_.phone_number as phone_n10_18_0_,
+        user1_.role as role11_18_0_,
+        user1_.updated_at as updated12_18_0_,
+        user1_.username as usernam13_18_0_ 
+    from
+        user_preferences userprefer0_ 
+    inner join
+        users user1_ 
+            on userprefer0_.user_id=user1_.user_id 
+    where
+        userprefer0_.user_id=?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        user0_.user_id as user_id1_18_,
+        user0_.created_at as created_2_18_,
+        user0_.date_of_birth as date_of_3_18_,
+        user0_.email as email4_18_,
+        user0_.first_name as first_na5_18_,
+        user0_.gender as gender6_18_,
+        user0_.is_active as is_activ7_18_,
+        user0_.last_name as last_nam8_18_,
+        user0_.password as password9_18_,
+        user0_.phone_number as phone_n10_18_,
+        user0_.role as role11_18_,
+        user0_.updated_at as updated12_18_,
+        user0_.username as usernam13_18_ 
+    from
+        users user0_ 
+    where
+        user0_.username=? 
+        and user0_.is_active=1
+Hibernate: 
+    select
+        userprefer0_.preference_id as preferen1_14_1_,
+        userprefer0_.created_at as created_2_14_1_,
+        userprefer0_.font_size as font_siz3_14_1_,
+        userprefer0_.high_contrast_mode as high_con4_14_1_,
+        userprefer0_.language as language5_14_1_,
+        userprefer0_.notifications_enabled as notifica6_14_1_,
+        userprefer0_.text_to_speech_enabled as text_to_7_14_1_,
+        userprefer0_.theme as theme8_14_1_,
+        userprefer0_.updated_at as updated_9_14_1_,
+        userprefer0_.user_id as user_id10_14_1_,
+        user1_.user_id as user_id1_18_0_,
+        user1_.created_at as created_2_18_0_,
+        user1_.date_of_birth as date_of_3_18_0_,
+        user1_.email as email4_18_0_,
+        user1_.first_name as first_na5_18_0_,
+        user1_.gender as gender6_18_0_,
+        user1_.is_active as is_activ7_18_0_,
+        user1_.last_name as last_nam8_18_0_,
+        user1_.password as password9_18_0_,
+        user1_.phone_number as phone_n10_18_0_,
+        user1_.role as role11_18_0_,
+        user1_.updated_at as updated12_18_0_,
+        user1_.username as usernam13_18_0_ 
+    from
+        user_preferences userprefer0_ 
+    inner join
+        users user1_ 
+            on userprefer0_.user_id=user1_.user_id 
+    where
+        userprefer0_.user_id=?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        user0_.user_id as user_id1_18_,
+        user0_.created_at as created_2_18_,
+        user0_.date_of_birth as date_of_3_18_,
+        user0_.email as email4_18_,
+        user0_.first_name as first_na5_18_,
+        user0_.gender as gender6_18_,
+        user0_.is_active as is_activ7_18_,
+        user0_.last_name as last_nam8_18_,
+        user0_.password as password9_18_,
+        user0_.phone_number as phone_n10_18_,
+        user0_.role as role11_18_,
+        user0_.updated_at as updated12_18_,
+        user0_.username as usernam13_18_ 
+    from
+        users user0_ 
+    where
+        user0_.username=? 
+        and user0_.is_active=1
+Hibernate: 
+    select
+        userprefer0_.preference_id as preferen1_14_1_,
+        userprefer0_.created_at as created_2_14_1_,
+        userprefer0_.font_size as font_siz3_14_1_,
+        userprefer0_.high_contrast_mode as high_con4_14_1_,
+        userprefer0_.language as language5_14_1_,
+        userprefer0_.notifications_enabled as notifica6_14_1_,
+        userprefer0_.text_to_speech_enabled as text_to_7_14_1_,
+        userprefer0_.theme as theme8_14_1_,
+        userprefer0_.updated_at as updated_9_14_1_,
+        userprefer0_.user_id as user_id10_14_1_,
+        user1_.user_id as user_id1_18_0_,
+        user1_.created_at as created_2_18_0_,
+        user1_.date_of_birth as date_of_3_18_0_,
+        user1_.email as email4_18_0_,
+        user1_.first_name as first_na5_18_0_,
+        user1_.gender as gender6_18_0_,
+        user1_.is_active as is_activ7_18_0_,
+        user1_.last_name as last_nam8_18_0_,
+        user1_.password as password9_18_0_,
+        user1_.phone_number as phone_n10_18_0_,
+        user1_.role as role11_18_0_,
+        user1_.updated_at as updated12_18_0_,
+        user1_.username as usernam13_18_0_ 
+    from
+        user_preferences userprefer0_ 
+    inner join
+        users user1_ 
+            on userprefer0_.user_id=user1_.user_id 
+    where
+        userprefer0_.user_id=?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_0_,
+        learningre0_.category as category2_4_0_,
+        learningre0_.content as content3_4_0_,
+        learningre0_.created_at as created_4_4_0_,
+        learningre0_.created_by as created16_4_0_,
+        learningre0_.difficulty_level as difficul5_4_0_,
+        learningre0_.estimated_read_time as estimate6_4_0_,
+        learningre0_.image_url as image_ur7_4_0_,
+        learningre0_.is_active as is_activ8_4_0_,
+        learningre0_.is_featured as is_featu9_4_0_,
+        learningre0_.resource_type as resourc10_4_0_,
+        learningre0_.tags as tags11_4_0_,
+        learningre0_.title as title12_4_0_,
+        learningre0_.updated_at as updated13_4_0_,
+        learningre0_.video_url as video_u14_4_0_,
+        learningre0_.view_count as view_co15_4_0_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.resource_id=?
+Hibernate: 
+    update
+        learning_resources 
+    set
+        view_count=view_count+1 
+    where
+        resource_id=?
+Hibernate: 
+    update
+        learning_resources 
+    set
+        category=?,
+        content=?,
+        created_at=?,
+        created_by=?,
+        difficulty_level=?,
+        estimated_read_time=?,
+        image_url=?,
+        is_active=?,
+        is_featured=?,
+        resource_type=?,
+        tags=?,
+        title=?,
+        updated_at=?,
+        video_url=?,
+        view_count=? 
+    where
+        resource_id=?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.category=? 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_0_,
+        learningre0_.category as category2_4_0_,
+        learningre0_.content as content3_4_0_,
+        learningre0_.created_at as created_4_4_0_,
+        learningre0_.created_by as created16_4_0_,
+        learningre0_.difficulty_level as difficul5_4_0_,
+        learningre0_.estimated_read_time as estimate6_4_0_,
+        learningre0_.image_url as image_ur7_4_0_,
+        learningre0_.is_active as is_activ8_4_0_,
+        learningre0_.is_featured as is_featu9_4_0_,
+        learningre0_.resource_type as resourc10_4_0_,
+        learningre0_.tags as tags11_4_0_,
+        learningre0_.title as title12_4_0_,
+        learningre0_.updated_at as updated13_4_0_,
+        learningre0_.video_url as video_u14_4_0_,
+        learningre0_.view_count as view_co15_4_0_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.resource_id=?
+Hibernate: 
+    update
+        learning_resources 
+    set
+        view_count=view_count+1 
+    where
+        resource_id=?
+Hibernate: 
+    update
+        learning_resources 
+    set
+        category=?,
+        content=?,
+        created_at=?,
+        created_by=?,
+        difficulty_level=?,
+        estimated_read_time=?,
+        image_url=?,
+        is_active=?,
+        is_featured=?,
+        resource_type=?,
+        tags=?,
+        title=?,
+        updated_at=?,
+        video_url=?,
+        view_count=? 
+    where
+        resource_id=?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.category=? 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_0_,
+        learningre0_.category as category2_4_0_,
+        learningre0_.content as content3_4_0_,
+        learningre0_.created_at as created_4_4_0_,
+        learningre0_.created_by as created16_4_0_,
+        learningre0_.difficulty_level as difficul5_4_0_,
+        learningre0_.estimated_read_time as estimate6_4_0_,
+        learningre0_.image_url as image_ur7_4_0_,
+        learningre0_.is_active as is_activ8_4_0_,
+        learningre0_.is_featured as is_featu9_4_0_,
+        learningre0_.resource_type as resourc10_4_0_,
+        learningre0_.tags as tags11_4_0_,
+        learningre0_.title as title12_4_0_,
+        learningre0_.updated_at as updated13_4_0_,
+        learningre0_.video_url as video_u14_4_0_,
+        learningre0_.view_count as view_co15_4_0_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.resource_id=?
+Hibernate: 
+    update
+        learning_resources 
+    set
+        view_count=view_count+1 
+    where
+        resource_id=?
+Hibernate: 
+    update
+        learning_resources 
+    set
+        category=?,
+        content=?,
+        created_at=?,
+        created_by=?,
+        difficulty_level=?,
+        estimated_read_time=?,
+        image_url=?,
+        is_active=?,
+        is_featured=?,
+        resource_type=?,
+        tags=?,
+        title=?,
+        updated_at=?,
+        video_url=?,
+        view_count=? 
+    where
+        resource_id=?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.category=? 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_featured=1 
+        and learningre0_.is_active=1 
+    order by
+        learningre0_.view_count DESC,
+        learningre0_.created_at DESC
+Hibernate: 
+    select
+        learningre0_.resource_id as resource1_4_,
+        learningre0_.category as category2_4_,
+        learningre0_.content as content3_4_,
+        learningre0_.created_at as created_4_4_,
+        learningre0_.created_by as created16_4_,
+        learningre0_.difficulty_level as difficul5_4_,
+        learningre0_.estimated_read_time as estimate6_4_,
+        learningre0_.image_url as image_ur7_4_,
+        learningre0_.is_active as is_activ8_4_,
+        learningre0_.is_featured as is_featu9_4_,
+        learningre0_.resource_type as resourc10_4_,
+        learningre0_.tags as tags11_4_,
+        learningre0_.title as title12_4_,
+        learningre0_.updated_at as updated13_4_,
+        learningre0_.video_url as video_u14_4_,
+        learningre0_.view_count as view_co15_4_ 
+    from
+        learning_resources learningre0_ 
+    where
+        learningre0_.is_active=1 
+    order by
+        learningre0_.created_at DESC limit ?

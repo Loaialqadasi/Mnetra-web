@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${resource != null ? resource.title : 'Resource'} + ' - Mentra'">Resource - Mentra</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="mentra-app">
+<div class="mentra-bg"></div>
+
+<div class="mentra-page">
+    <header class="mentra-topbar">
+        <div class="mentra-brand">
+            <div class="mentra-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21s-7-4.35-9.5-8.7C.8 9.1 2.1 6.2 5 5.3c1.9-.6 3.9.1 5 1.6 1.1-1.5 3.1-2.2 5-1.6 2.9.9 4.2 3.8 2.5 7-2.5 4.35-9.5 8.7-9.5 8.7Z" fill="rgba(64,0,0,0.9)"/>
+                </svg>
+            </div>
+            <div class="mentra-brand-name">Mentra</div>
+        </div>
+
+        <nav class="mentra-nav" aria-label="Primary">
+            <a class="mentra-pill" th:href="@{/dashboard}">Home</a>
+            <a class="mentra-pill" th:href="@{/learning}">Awarness</a>
+            <a class="mentra-pill" th:href="@{/screening}">Screening</a>
+            <a class="mentra-pill" th:href="@{/chatbot}">Chat bot</a>
+            <a class="mentra-pill" th:href="@{/profile}">Profile</a>
+            <a class="mentra-pill" th:href="@{/feedback}">Help</a>
+        </nav>
+    </header>
+
+    <main class="mentra-main">
+        <a class="mentra-back" th:href="@{/learning}">Back</a>
+
+        <article class="mentra-detail">
+            <div class="meta">
+                <span class="chip" th:text="${resource.category}">Category</span>
+                <span class="chip" th:text="${resource.resourceType}">ARTICLE</span>
+                <span class="chip" th:if="${resource.difficultyLevel != null}" th:text="${resource.difficultyLevel}">BEGINNER</span>
+            </div>
+
+            <h1 class="title" th:text="${resource.title}">Title</h1>
+            <div class="content" th:text="${resource.content}">Content</div>
+
+            <div class="detail-actions">
+                <a class="mentra-primary-btn" th:href="@{/quiz/1}">Take a quiz</a>
+                <a class="mentra-secondary-btn" th:href="@{/learning}">More resources</a>
+            </div>
+        </article>
+
+        <section class="mentra-related" th:if="${relatedResources != null && !#lists.isEmpty(relatedResources)}">
+            <div class="section-title">Related</div>
+            <div class="mentra-related-grid">
+                <a class="mentra-related-item" th:each="rr : ${relatedResources}" th:href="@{/learning/{id}(id=${rr.resourceId})}">
+                    <div class="kicker" th:text="${rr.category}">Category</div>
+                    <div class="t" th:text="${rr.title}">Title</div>
+                </a>
+            </div>
+        </section>
+
+        <section class="mentra-feedback" aria-label="Feedback">
+            <div class="section-title">Rate this resource</div>
+            <form class="mentra-feedback-form" th:action="@{/feedback/resource/{id}(id=${resource.resourceId})}" method="post">
+                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                <label class="auth-label" for="rating">Rating (1-5)</label>
+                <input class="mentra-learning-input" id="rating" name="rating" type="number" min="1" max="5" value="5" required />
+
+                <label class="auth-label" for="message">Message</label>
+                <input class="mentra-learning-input" id="message" name="message" type="text" placeholder="Write a short feedback" required />
+
+                <button class="mentra-primary-btn" type="submit">Submit</button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness - Mentra</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="mentra-app">
+<div class="mentra-bg"></div>
+
+<div class="mentra-page">
+    <header class="mentra-topbar">
+        <div class="mentra-brand">
+            <div class="mentra-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21s-7-4.35-9.5-8.7C.8 9.1 2.1 6.2 5 5.3c1.9-.6 3.9.1 5 1.6 1.1-1.5 3.1-2.2 5-1.6 2.9.9 4.2 3.8 2.5 7-2.5 4.35-9.5 8.7-9.5 8.7Z" fill="rgba(64,0,0,0.9)"/>
+                </svg>
+            </div>
+            <div class="mentra-brand-name">Mentra</div>
+        </div>
+
+        <nav class="mentra-nav" aria-label="Primary">
+            <a class="mentra-pill" th:href="@{/dashboard}">Home</a>
+            <a class="mentra-pill" th:href="@{/learning}">Awarness</a>
+            <a class="mentra-pill" th:href="@{/screening}">Screening</a>
+            <a class="mentra-pill" th:href="@{/chatbot}">Chat bot</a>
+            <a class="mentra-pill" th:href="@{/profile}">Profile</a>
+            <a class="mentra-pill" th:href="@{/feedback}">Help</a>
+        </nav>
+    </header>
+
+    <main class="mentra-main">
+        <section class="mentra-welcome" style="width:min(900px,100%);">
+            <div class="hi" th:text="${pageTitle != null ? pageTitle : 'Awareness Resources'}">Awareness Resources</div>
+            <div class="msg">Explore articles &amp; guides. Take a quiz to check your understanding.</div>
+        </section>
+
+        <div class="mentra-learning-toolbar">
+            <form class="mentra-learning-search" th:action="@{/learning}" method="get">
+                <input class="mentra-learning-input" type="text" name="search" placeholder="Search" th:value="${searchTerm}" />
+                <button class="mentra-learning-btn" type="submit">Search</button>
+            </form>
+
+            <div class="mentra-learning-cats" th:if="${categories != null}">
+                <a class="mentra-learning-chip" th:href="@{/learning}">All</a>
+                <a class="mentra-learning-chip" th:each="cat : ${categories}" th:text="${cat}" th:href="@{/learning(category=${cat})}"></a>
+            </div>
+        </div>
+
+        <section class="mentra-learning-grid" aria-label="Resources">
+            <div class="mentra-learning-card" th:each="r : ${resources}">
+                <div class="kicker" th:text="${r.category}">Category</div>
+                <div class="title" th:text="${r.title}">Resource title</div>
+                <div class="desc" th:text="${r.resourceType}">ARTICLE</div>
+
+                <div class="actions">
+                    <a class="cta" th:href="@{/learning/{id}(id=${r.resourceId})}">View</a>
+                    <a class="cta cta-primary" th:href="@{/quiz/1}">Take a quiz</a>
+                </div>
+            </div>
+
+            <div class="mentra-learning-empty" th:if="${resources == null || #lists.isEmpty(resources)}">
+                No resources found.
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

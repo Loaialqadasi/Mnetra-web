@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${assessment != null ? assessment.name : 'Screening'} + ' - Mentra'">Screening - Mentra</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="mentra-app">
+<div class="mentra-bg"></div>
+
+<div class="mentra-page">
+    <header class="mentra-topbar">
+        <div class="mentra-brand">
+            <div class="mentra-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21s-7-4.35-9.5-8.7C.8 9.1 2.1 6.2 5 5.3c1.9-.6 3.9.1 5 1.6 1.1-1.5 3.1-2.2 5-1.6 2.9.9 4.2 3.8 2.5 7-2.5 4.35-9.5 8.7-9.5 8.7Z" fill="rgba(64,0,0,0.9)"/>
+                </svg>
+            </div>
+            <div class="mentra-brand-name">Mentra</div>
+        </div>
+
+        <nav class="mentra-nav" aria-label="Primary">
+            <a class="mentra-pill" th:href="@{/dashboard}">Home</a>
+            <a class="mentra-pill" th:href="@{/learning}">Awarness</a>
+            <a class="mentra-pill" th:href="@{/screening}">Screening</a>
+            <a class="mentra-pill" th:href="@{/chatbot}">Chat bot</a>
+            <a class="mentra-pill" th:href="@{/profile}">Profile</a>
+            <a class="mentra-pill" th:href="@{/feedback}">Help</a>
+        </nav>
+    </header>
+
+    <main class="mentra-main">
+        <a class="mentra-back" th:href="@{/screening}">Back</a>
+
+        <section class="mentra-quiz-card">
+            <div class="top">
+                <div class="k" th:text="${assessment != null ? assessment.assessmentType : 'Assessment'}">DASS21</div>
+                <div class="p" th:text="${questionNumber} + '/' + ${totalQuestions}">1/5</div>
+            </div>
+
+            <h1 class="t" th:text="${assessment != null ? assessment.name : 'Assessment'}">Assessment</h1>
+
+            <div class="q" th:if="${question != null}" th:text="${question.questionText}">Question text</div>
+            <div class="q" th:if="${question == null}">No questions available.</div>
+
+            <form class="mentra-quiz-form" th:if="${question != null}" th:action="@{/screening/{id}(id=${assessment.assessmentId}, q=${questionNumber-1})}" method="post">
+                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                <div class="mentra-quiz-options">
+                    <label class="mentra-quiz-option" th:each="o : ${options}">
+                        <input type="radio" name="selectedOption" th:value="${o.optionValue}" required>
+                        <span class="txt" th:text="${o.optionText}">Option</span>
+                    </label>
+                </div>
+
+                <div class="mentra-quiz-actions">
+                    <button class="mentra-secondary-btn" type="submit" name="action" value="prev" th:disabled="${!hasPrev}">Previous</button>
+                    <button class="mentra-primary-btn" type="submit" name="action" value="next">Next</button>
+                </div>
+            </form>
+
+            <div class="mentra-quiz-missing" th:if="${param.missing != null}">Please select an option before continuing.</div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

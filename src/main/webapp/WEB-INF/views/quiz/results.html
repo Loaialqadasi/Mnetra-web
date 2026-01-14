@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Completed - Mentra</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="mentra-app">
+<div class="mentra-bg"></div>
+
+<div class="mentra-page">
+    <header class="mentra-topbar">
+        <div class="mentra-brand">
+            <div class="mentra-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21s-7-4.35-9.5-8.7C.8 9.1 2.1 6.2 5 5.3c1.9-.6 3.9.1 5 1.6 1.1-1.5 3.1-2.2 5-1.6 2.9.9 4.2 3.8 2.5 7-2.5 4.35-9.5 8.7-9.5 8.7Z" fill="rgba(64,0,0,0.9)"/>
+                </svg>
+            </div>
+            <div class="mentra-brand-name">Mentra</div>
+        </div>
+
+        <nav class="mentra-nav" aria-label="Primary">
+            <a class="mentra-pill" th:href="@{/dashboard}">Home</a>
+            <a class="mentra-pill" th:href="@{/learning}">Awarness</a>
+            <a class="mentra-pill" th:href="@{/screening}">Screening</a>
+            <a class="mentra-pill" th:href="@{/chatbot}">Chat bot</a>
+            <a class="mentra-pill" th:href="@{/profile}">Profile</a>
+            <a class="mentra-pill" th:href="@{/feedback}">Help</a>
+        </nav>
+    </header>
+
+    <main class="mentra-main">
+        <section class="mentra-modal" role="dialog" aria-modal="true" aria-label="Quiz completed">
+            <div class="mentra-modal-card">
+                <div class="mentra-modal-title">Quiz Completed</div>
+                <div class="mentra-modal-body">
+                    <div class="score">Score</div>
+                    <div class="score-value" th:text="${score} + '/' + ${total}">5/5</div>
+                    <div class="note">Great job! Keep learning and taking care of yourself.</div>
+                </div>
+                <div class="mentra-modal-actions">
+                    <a class="mentra-primary-btn" th:href="@{/dashboard}">Go to Dashboard</a>
+                    <a class="mentra-secondary-btn" th:href="@{/learning}">More Resources</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

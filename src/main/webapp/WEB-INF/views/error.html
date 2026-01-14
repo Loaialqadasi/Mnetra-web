@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Mentra</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="mentra-app">
+<div class="mentra-bg"></div>
+<div class="mentra-page">
+    <main class="mentra-main">
+        <section class="mentra-detail" style="width:min(820px,100%);">
+            <h1 class="title">Something went wrong</h1>
+            <div class="content">Please try again.</div>
+            <div class="detail-actions">
+                <a class="mentra-primary-btn" th:href="@{/dashboard}">Go to Dashboard</a>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

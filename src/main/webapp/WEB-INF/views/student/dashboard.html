@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - MENTRA</title>
+
+    <!-- Custom CSS -->
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="mentra-app">
+    <div class="mentra-bg"></div>
+
+    <div class="mentra-page">
+        <header class="mentra-topbar">
+            <div class="mentra-brand">
+                <div class="mentra-brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21s-7-4.35-9.5-8.7C.8 9.1 2.1 6.2 5 5.3c1.9-.6 3.9.1 5 1.6 1.1-1.5 3.1-2.2 5-1.6 2.9.9 4.2 3.8 2.5 7-2.5 4.35-9.5 8.7-9.5 8.7Z" fill="rgba(64,0,0,0.9)"/>
+                    </svg>
+                </div>
+                <div class="mentra-brand-name">Mentra</div>
+            </div>
+
+            <nav class="mentra-nav" aria-label="Primary">
+                <a class="mentra-pill" th:href="@{/dashboard}">Home</a>
+                <a class="mentra-pill" th:href="@{/learning}">Awarness</a>
+                <a class="mentra-pill" th:href="@{/screening}">Screening</a>
+                <a class="mentra-pill" th:href="@{/chatbot}">Chat bot</a>
+                <a class="mentra-pill" th:href="@{/profile}">Profile</a>
+                <a class="mentra-pill" th:href="@{/feedback}">Help</a>
+            </nav>
+        </header>
+
+        <main class="mentra-main">
+            <section class="mentra-welcome">
+                <div class="hi">Hi!</div>
+                <div class="msg">Welcome back to your mental wellness journey</div>
+            </section>
+
+            <section class="mentra-grid" aria-label="Quick actions">
+                <div class="mentra-card">
+                    <div class="title">Awareness Resources</div>
+                    <div class="desc">Learn about mental health topics</div>
+                    <a class="cta" th:href="@{/learning}">Get Started</a>
+                </div>
+                <div class="mentra-card">
+                    <div class="title">Self-Screening</div>
+                    <div class="desc">Check your mental wellness</div>
+                    <a class="cta" th:href="@{/screening}">Get Started</a>
+                </div>
+                <div class="mentra-card">
+                    <div class="title">AI Chatbot</div>
+                    <div class="desc">Talk to our supportive chatbot</div>
+                    <a class="cta" th:href="@{/chatbot}">Get Started</a>
+                </div>
+                <div class="mentra-card">
+                    <div class="title">Request Counseling</div>
+                    <div class="desc">Book a session with a counselor</div>
+                    <a class="cta" th:href="@{/referral}">Get Started</a>
+                </div>
+                <div class="mentra-card">
+                    <div class="title">Feedback</div>
+                    <div class="desc">Share your experience</div>
+                    <a class="cta" th:href="@{/feedback}">Get Started</a>
+                </div>
+                <div class="mentra-card">
+                    <div class="title">Progress &amp; Badges</div>
+                    <div class="desc">View your achievements</div>
+                    <a class="cta" th:href="@{/profile/badges}">Get Started</a>
+                </div>
+            </section>
+
+            <section class="mentra-activity" aria-label="Recent Activity">
+                <div class="section-title">Recent Activity</div>
+                <div class="item">
+                    <div class="dot" aria-hidden="true"></div>
+                    <div>
+                        <div class="line1">Completed DASS-21 Screening</div>
+                        <div class="line2">2 days ago</div>
+                    </div>
+                </div>
+            </section>
+
+            <form th:action="@{/logout}" method="post" style="margin-top:18px;">
+                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button class="auth-btn" type="submit" style="width:220px; height:40px; border-radius:20px;">Logout</button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
